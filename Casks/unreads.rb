@@ -1,6 +1,6 @@
 cask "unreads" do
   version "1.0.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "95e8433a3272ce03faec82065b269f026cdd5b7127f499a88a41f6bec5f5665e"
 
   url "https://github.com/probablyian/homebrew-unreads/releases/download/v#{version}/Unreads-#{version}.dmg"
   name "Unreads"
