@@ -2,6 +2,8 @@
 
 Minimal GitHub notifications in the macOS menu bar. See what's unread, open it, or mark it read. Native, tiny, and quiet when there's nothing new.
 
+A standalone version of the notifications menu in [Raycast's GitHub extension](https://www.raycast.com/raycast/github). No Raycast needed.
+
 ## Install
 
 ```
@@ -65,4 +67,4 @@ Unreads gets your token from the GitHub CLI when it starts, keeps it in memory a
 
 [MIT](LICENSE). The notification rules and most menu icons come from [Raycast's GitHub extension](https://github.com/raycast/extensions/tree/main/extensions/github) (MIT, see `LICENSE-raycast-extensions`). The inbox icon is from GitHub's [Octicons](https://github.com/primer/octicons) (MIT, see `LICENSE-octicons`), with an unread dot added.
 
-Not affiliated with GitHub or Raycast.
+Unofficial, and not affiliated with GitHub or Raycast.
