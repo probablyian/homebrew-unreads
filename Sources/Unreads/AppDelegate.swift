@@ -133,7 +133,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func changed() {
         updateButton()
         // Rows must not move under the pointer, so an open list waits for the next open.
-        if isMenuOpen, !menu.items.contains(where: { $0.representedObject != nil }) { rebuildMenu() }
+        // Rebuilding would also close Options while it's in use.
+        if isMenuOpen, menu.highlightedItem?.submenu == nil,
+           !menu.items.contains(where: { $0.representedObject != nil }) { rebuildMenu() }
     }
 
     private func updateButton() {
@@ -176,20 +178,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if !threads.isEmpty { add("Mark All as Read", #selector(readAll), key: "i") }
         add("Refresh", #selector(refreshNow), key: "r")
         menu.addItem(.separator())
-        add("Show Unread Count", #selector(toggleCount)).state =
+        let options = NSMenu()
+        add("Show Unread Count", #selector(toggleCount), to: options).state =
             UserDefaults.standard.bool(forKey: showCountKey) ? .on : .off
-        add("Hide When Empty", #selector(toggleHide)).state =
+        add("Hide When Empty", #selector(toggleHide), to: options).state =
             UserDefaults.standard.bool(forKey: hideWhenEmptyKey) ? .on : .off
-        add("Launch at Login", #selector(toggleLogin)).state = SMAppService.mainApp.status == .enabled ? .on : .off
+        add("Launch at Login", #selector(toggleLogin), to: options).state =
+            SMAppService.mainApp.status == .enabled ? .on : .off
+        menu.addItem(withTitle: "Options", action: nil, keyEquivalent: "").submenu = options
         menu.addItem(withTitle: "Quit Unreads", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     }
 
     @discardableResult
-    private func add(_ title: String, _ action: Selector, key: String = "", icon: String? = nil) -> NSMenuItem {
+    private func add(
+        _ title: String, _ action: Selector, key: String = "", icon: String? = nil, to parent: NSMenu? = nil
+    ) -> NSMenuItem {
         let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
         item.target = self
         if let icon { item.image = image(icon, .plain) }
-        menu.addItem(item)
+        (parent ?? menu).addItem(item)
         return item
     }
 
