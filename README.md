@@ -15,7 +15,7 @@ Skip `gh auth login` if `gh auth status` already shows your account. Needs an Ap
 
 If macOS blocks the first launch, the build isn't notarized. Go to System Settings > Privacy & Security and choose **Open Anyway**.
 
-Open Unreads from Applications. To start it automatically, turn on **Launch at Login** in its menu. The menu bar icon only shows when you have unread notifications. If you don't see it, open Unreads again.
+Open Unreads from Applications. To start it automatically, turn on **Options > Launch at Login** in its menu. The menu bar icon only shows when you have unread notifications. If you don't see it, open Unreads again.
 
 `brew upgrade` picks up new versions.
 
@@ -33,7 +33,7 @@ Needs Xcode (26 or later for the light and dark app icons) and the [GitHub CLI](
 - Click a notification to open it and mark it read
 - Hold Option and click to mark it read without opening it
 - **Mark All as Read** leaves anything that arrived since the last check unread
-- Turn off **Hide When Empty** to keep the icon in the menu bar all the time
+- Turn off **Options > Hide When Empty** to keep the icon in the menu bar all the time
 
 Unreads checks GitHub about once a minute and when you open the menu. It pauses while the screen is asleep.
 
@@ -51,7 +51,7 @@ Unreads checks GitHub about once a minute and when you open the menu. It pauses 
 
 ## Uninstall
 
-Turn off **Launch at Login**, then run `brew uninstall --zap --cask unreads`. If you built it from source, quit it and delete it from Applications.
+Turn off **Options > Launch at Login**, then run `brew uninstall --zap --cask unreads`. If you built it from source, quit it and delete it from Applications.
 
 ## Release a new version
 
